@@ -19,7 +19,7 @@ O banco separado está ativo com cinco migrations aplicadas e política RLS nas 
    supabase db push
    ```
 
-**Pendente:** no [Supabase Auth → URL Configuration](https://supabase.com/dashboard/project/ktcyyxzgfzcocellrhig/auth/url-configuration), defina Site URL como `https://fullbalancev2.vercel.app` e adicione o mesmo endereço em Redirect URLs. Isso é necessário para confirmar contas e redirecionar para o site correto. Mantenha confirmação de email e proteção contra abuso/rate limit ativadas. Se depois conectar um domínio próprio, substitua Site URL e inclua o novo domínio HTTPS nos redirects. Para Google, configure credenciais próprias em **Authentication → Providers → Google**, adicione o callback informado pelo Supabase ao Google Cloud e só então ative `VITE_ENABLE_GOOGLE_OAUTH=true` no Vercel.
+No [Supabase Auth → URL Configuration](https://supabase.com/dashboard/project/ktcyyxzgfzcocellrhig/auth/url-configuration), Site URL e Redirect URLs estão configurados para `https://fullbalancev2.vercel.app`. Isso permite confirmar contas e redirecionar para o site correto. Mantenha confirmação de email e proteção contra abuso/rate limit ativadas. Quando conectar um domínio próprio, substitua Site URL e inclua o novo domínio HTTPS nos redirects. Para Google, configure credenciais próprias em **Authentication → Providers → Google**, adicione o callback informado pelo Supabase ao Google Cloud e só então ative `VITE_ENABLE_GOOGLE_OAUTH=true` no Vercel.
 
 ## Executar localmente
 
@@ -47,6 +47,8 @@ npm test
    ```
 
 3. Após alterar variáveis de ambiente, faça um novo deploy. Verifique `/auth` e o refresh em `/transacoes` (deve voltar à autenticação sem erro 404). Teste cadastro com email de teste, login, isolamento entre dois usuários e inserção/consulta de transações.
+
+O Vercel mantém **Vercel Authentication** ativado nos endereços `vercel.app` deste projeto: visitantes sem permissão no time verão uma etapa adicional de acesso antes do login do app. A configuração padrão exclui domínios personalizados dessa proteção; ao vincular seu domínio, o login Supabase e as políticas RLS continuam obrigatórios. Não desative a proteção do Vercel sem decidir explicitamente que deseja tornar o endereço temporário público.
 4. Adicione o domínio em **Vercel → Settings → Domains** e crie no seu DNS os registros indicados pelo Vercel. Só após o HTTPS funcionar, atualize os URLs permitidos em Supabase Auth.
 
 O `robots.txt` e o `noindex` evitam indexação do painel financeiro; **não substituem autenticação nem RLS**. Os tokens do Supabase ficam no armazenamento local do navegador: proteja o dispositivo, evite extensões não confiáveis e mantenha uma CSP rigorosa. Para cookies HttpOnly seria necessário redesenhar a aplicação com backend/BFF próprio.
